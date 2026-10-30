@@ -163,4 +163,14 @@ export class AuthService {
     return this.http.get(gettUrl);
   }
 
+  getProductDetails(url: any) {
+    let gettUrl = this.searchUrl + url;
+    return this.http.get(gettUrl);
+  }
+
+  getLoyaltyInterface(url: any) {
+    let gettUrl = this.webcartUrl + url;
+    return this.http.get(gettUrl);
+  }
+
 }

@@ -14,6 +14,7 @@ export class ArticleService {
   public articleurl = 'https://stage-article.sastasundar.com/';
 
   // ============== local ================
+  // public articleurl = 'http://192.168.5.139:7004/';
   // public articleurl = 'http://192.168.5.236:7003/';
 
   constructor(private http: HttpClient) { }

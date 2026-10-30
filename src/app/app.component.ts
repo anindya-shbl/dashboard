@@ -107,4 +107,21 @@ export class AppComponent implements OnInit {
     });
   }
 
+  getLoyaltyConfig(){
+    this.authService.getLoyaltyInterface('loyalty/get_loyalty_config').subscribe((res: any) => {
+      if(res && res['response_code'] == 1){
+        this.authService.LoyaltyConfigData = res['data']
+      }
+    })
+  }
+
+  getLoyaltyRate(){
+    this.authService.getLoyaltyInterface('loyalty/get_loyalty_rate').subscribe((res: any) => {
+      if(res && res['response_code'] == 1){
+        this.authService.LoyaltyConfigData = res['data']
+      }
+    })
+  }
+  
+
 }
