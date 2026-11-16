@@ -25,7 +25,6 @@ export class SidebarComponent implements OnInit {
 getLoyaltyBalance() {
     // this.spinner.show();
     this.authService.getLoyaltyBalance('loyalty/get_loyalty_balance').subscribe((res: any) => {
-      res = { "data": { "total_cr": 25, "total_dr": 0, "expired_point": 0, "actual_balance": 25, "soft_redeemed_points": 0, "usable_balance": 25, "nearby_expiry_message": "10 coins expiring on 22 Mar 2027" }, "message": "Loyalty balance retrieved successfully", "response_code": "1" };
       if (res && res['response_code'] == 1) {
         this.loyaltyBalance = res['data']['usable_balance'];
         if (this.loyaltyBalance > 0) {
