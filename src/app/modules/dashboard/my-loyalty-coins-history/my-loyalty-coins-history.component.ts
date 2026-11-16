@@ -41,7 +41,6 @@ export class MyLoyaltyCoinsHistory {
   getLoyaltyBalance() {
     // this.spinner.show();
     this.authService.getLoyaltyBalance('loyalty/get_loyalty_balance').subscribe((res: any) => {
-      res = {"data":{"total_cr":591,"total_dr":393.35,"expired_point":0,"actual_balance":197.65,"soft_redeemed_points":41.87,"usable_balance":155.78,"nearby_expiry_message":"17.66 coins expiring on 24 Mar 2027"},"message":"Loyalty balance retrieved successfully","response_code":"1"};
       if (res && res['response_code'] == 1) {
         this.loyaltyBalance = res['data']['usable_balance'];
         this.loyaltyCredit = res['data']['total_cr'];
