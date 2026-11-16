@@ -27,6 +27,7 @@ export class MyLoyaltyCoinsHistory {
   public totalNoOfPages : number = 0;
   public currentPage: number = 1;
   public recordsPerPage: number = 20;
+  public baseUrl: string = this.authService.baseurl;
 
   get pageNumbers(): number[] {
     return Array.from({ length: this.totalNoOfPages }, (_, index) => index + 1);
