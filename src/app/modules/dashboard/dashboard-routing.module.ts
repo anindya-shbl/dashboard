@@ -27,6 +27,7 @@ import { DoctorConsultationComponent } from './doctor-consultation/doctor-consul
 import { AllDoctorConsultationsComponent } from './all-doctor-consultations/all-doctor-consultations.component';
 import { HealthCardDetailsComponent } from './health-card-details/health-card-details.component';
 import { HealthCardsListComponent } from './health-cards-list/health-cards-list.component';
+import { MyLoyaltyCoinsHistory } from './my-loyalty-coins-history/my-loyalty-coins-history.component';
 
 const routes: Routes = [
    {
@@ -47,6 +48,7 @@ const routes: Routes = [
       { path: 'health_records', component: MyHealthRecordsComponent },
       { path: 'address', component: ManageAddressComponent },
       { path: 'family', component: FamilyMembersComponent },
+      { path: 'loyalty_coins_history', component: MyLoyaltyCoinsHistory },
       { path: 'change_password', component: ChangePasswordComponent },
       { path: 'manage_account', component: ManageAccountComponent },
       // { path: 'healthbuddy', component: ManageHealthbuddyComponent },
