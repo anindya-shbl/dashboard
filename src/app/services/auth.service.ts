@@ -19,12 +19,15 @@ export class AuthService {
   public baseurl = 'https://stage.sastasundar.com/';
   public apiUrl = 'https://stage.sastasundar.com/index.php/';
   public catalogUrl = 'https://stage-serv-catalog.sastasundar.com/';
+  public webcartUrl = this.apiUrl+'webapi/';
+  public searchUrl = 'https://stage-search.sastasundar.com/';
 
   // ===========  Local  ===========
-  public baseurl = 'http://192.168.5.236/sspl_com/';
-  public apiUrl = 'http://192.168.5.236/sspl_com/index.php/';
-  public catalogUrl = 'http://192.168.5.236:8003/';
-  public webcartUrl = this.apiUrl+'webapi/';
+  // public baseurl = 'http://192.168.5.236/sspl_com/';
+  // public apiUrl = 'http://192.168.5.236/sspl_com/index.php/';
+  // public catalogUrl = 'http://192.168.5.236:8003/';
+  // public webcartUrl = this.apiUrl+'webapi/';
+    // public searchUrl = 'https://stage-search.sastasundar.com/';
 
   public PinCode: any = '';
   public WHId: any = '';
@@ -62,6 +65,7 @@ export class AuthService {
   public PersonInCharge: any = '';
   public DrugLicenseNo: any = '';
   public ConfigData: any = '';
+  public LoyaltyConfigData: any = '';
   public currentModule: any = '';
   public CurrentLanguage: any = '';
   public OrganNames: any = [];
