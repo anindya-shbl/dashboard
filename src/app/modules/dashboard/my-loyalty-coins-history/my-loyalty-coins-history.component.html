@@ -73,11 +73,22 @@
                             class="d-flex align-items-center justify-content-between gap-3 px-4 py-3 border-bottom">
                             <h2 class="h5 mb-0 fw-bold">Transaction history</h2>
                             <ul class="nav nav-pills filter-tabs gap-2" aria-label="Transaction filters">
-                                <li class="nav-item"><a class="nav-link active" href="#all"
-                                        aria-current="page">All</a></li>
-                                <li class="nav-item"><a class="nav-link" href="#earned">Earned</a></li>
-                                <li class="nav-item"><a class="nav-link" href="#redeemed">Redeemed</a></li>
-                                <li class="nav-item"><a class="nav-link" href="#expired">Expired</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#all"
+                                        [class.active]="selectedHistoryType === 'ALL'"
+                                        [attr.aria-current]="selectedHistoryType === 'ALL' ? 'page' : null"
+                                        (click)="filterHistory('ALL', $event)">All</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#earned"
+                                        [class.active]="selectedHistoryType === 'EARN'"
+                                        [attr.aria-current]="selectedHistoryType === 'EARN' ? 'page' : null"
+                                        (click)="filterHistory('EARN', $event)">Earned</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#redeemed"
+                                        [class.active]="selectedHistoryType === 'REDEEM'"
+                                        [attr.aria-current]="selectedHistoryType === 'REDEEM' ? 'page' : null"
+                                        (click)="filterHistory('REDEEM', $event)">Redeemed</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#expired"
+                                        [class.active]="selectedHistoryType === 'EXPIRE'"
+                                        [attr.aria-current]="selectedHistoryType === 'EXPIRE' ? 'page' : null"
+                                        (click)="filterHistory('EXPIRE', $event)">Expired</a></li>
                             </ul>
                         </div>
 

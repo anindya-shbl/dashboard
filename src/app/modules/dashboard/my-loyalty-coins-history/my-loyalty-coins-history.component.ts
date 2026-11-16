@@ -13,6 +13,7 @@ export class MyLoyaltyCoinsHistory {
 
   tabName: any = '';
   isloading: boolean = false;
+  selectedHistoryType: 'ALL' | 'EARN' | 'REDEEM' | 'EXPIRE' = 'ALL';
 
   constructor(private authService: AuthService, private spinner: NgxSpinnerService, private webengageService: WebEngageService) { }
   public loyaltyBalance : number = 0;
@@ -66,9 +67,9 @@ export class MyLoyaltyCoinsHistory {
   
   getLoyaltyCoinsHistory() {
     this.authService.getLoyaltyInterface(
-      `loyalty/get_loyalty_transaction_history?PageNo=${this.currentPage}&PageSize=${this.recordsPerPage}`
+      `loyalty/get_loyalty_transaction_history?PageNo=${this.currentPage}&PageSize=${this.recordsPerPage}&Type=${this.selectedHistoryType}`
     ).subscribe((res: any) => {
-      res = {"data":[{"order_id":"101002598895","customer_id":588439,"dr_cr_indicator":"DR","points":2.2,"balance_after":161.97,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598893","customer_id":588439,"dr_cr_indicator":"DR","points":11.16,"balance_after":164.17,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598892","customer_id":588439,"dr_cr_indicator":"DR","points":11.16,"balance_after":175.33,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598887","customer_id":588439,"dr_cr_indicator":"DR","points":26.99,"balance_after":159.5,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598886","customer_id":588439,"dr_cr_indicator":"DR","points":11.16,"balance_after":186.49,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598878","customer_id":588439,"dr_cr_indicator":"DR","points":26.99,"balance_after":170.66,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598872","customer_id":588439,"dr_cr_indicator":"DR","points":26.99,"balance_after":170.66,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-12"},{"order_id":"101002598837","customer_id":588439,"dr_cr_indicator":"DR","points":22.31,"balance_after":197.65,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-06"},{"order_id":"101002598833","customer_id":588439,"dr_cr_indicator":"DR","points":11.16,"balance_after":219.96,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-06"},{"order_id":"101002598807","customer_id":588439,"dr_cr_indicator":"DR","points":14.88,"balance_after":231.12,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-05"},{"order_id":"102002598778","customer_id":588439,"dr_cr_indicator":"DR","points":11,"balance_after":246,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-03"},{"order_id":"101002598735","customer_id":588439,"dr_cr_indicator":"DR","points":9.24,"balance_after":247.76,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-02"},{"order_id":"101002598736","customer_id":588439,"dr_cr_indicator":"DR","points":14.76,"balance_after":233,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-11-02"},{"order_id":"101002598693","customer_id":588439,"dr_cr_indicator":"CR","points":12,"balance_after":257,"expiry_date":"2027-04-28","remarks":"SS Coin Earn","created_at":"2026-10-30"},{"order_id":"101002598693","customer_id":588439,"dr_cr_indicator":"DR","points":30,"balance_after":188,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-10-30"},{"order_id":"101002598692","customer_id":588439,"dr_cr_indicator":"DR","points":27,"balance_after":218,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-10-30"},{"order_id":"101002598691","customer_id":588439,"dr_cr_indicator":"DR","points":15,"balance_after":245,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-10-30"},{"order_id":"101002598686","customer_id":588439,"dr_cr_indicator":"DR","points":15,"balance_after":260,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-10-29"},{"order_id":"101002598684","customer_id":588439,"dr_cr_indicator":"DR","points":15,"balance_after":275,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-10-29"},{"order_id":"101002598679","customer_id":588439,"dr_cr_indicator":"DR","points":11,"balance_after":290,"expiry_date":null,"remarks":"Redeemed on order","created_at":"2026-10-29"}],"totalRecords":70,"message":"Success","response_code":"1"};
+      console.log('loyaltyHistory staging info',res);
       if (res && res['response_code'] == 1) {
           this.loyaltyHistory = res['data'];
           this.totalNoOfRecords = res['totalRecords'];
@@ -80,6 +81,17 @@ export class MyLoyaltyCoinsHistory {
         console.log('something went wrong');
        }
     });
+  }
+
+  filterHistory(type: 'ALL' | 'EARN' | 'REDEEM' | 'EXPIRE', event: Event): void {
+    event.preventDefault();
+    if (type === this.selectedHistoryType) {
+      return;
+    }
+
+    this.selectedHistoryType = type;
+    this.currentPage = 1;
+    this.getLoyaltyCoinsHistory();
   }
 
   goToPage(page: number): void {
