@@ -313,3 +313,32 @@
         </div>
     </div>
 </div>
+
+<button #ConsentModal data-bs-toggle="modal" data-bs-target="#ConsentModal" class="d-none"></button>
+<div class="modal fade" id="ConsentModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="ConsentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                Check delivery and pin my address on the map
+            </div>
+            <div class="modal-body">
+                <!-- <form class="address-form" [formGroup]="ConsentForm" (ngSubmit)="onConsentSubmit()"> -->
+                    Allow SastaSundar to share this address and location with map partners to confirm we can deliver here.
+                    <div class="toggle-switch">
+                       <input type="checkbox" 
+                       id="toggle" 
+                       [checked]="isConsentGiven" 
+                       [disabled]="isSavingConsent"
+                       (change)="onConsentClick($event)">
+                      <label for="toggle" class="sliderCheck"></label>
+                    </div>
+                    <div *ngIf="consentErrorMessage" class="text-danger mt-2" role="alert">
+                        {{ consentErrorMessage }}
+                    </div>
+
+                <!-- </form> -->
+            </div>
+        </div>
+    </div>
+</div>

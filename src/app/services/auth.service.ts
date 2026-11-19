@@ -175,4 +175,8 @@ export class AuthService {
     return this.http.get(gettUrl);
   }
 
+  setConsentGiven(consentGiven: boolean): Observable<any> {
+    return this.http.get(`${this.webcartUrl}user/setConsent?consentGiven=${consentGiven}`);
+  }
+
 }

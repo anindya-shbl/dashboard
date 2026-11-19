@@ -143,23 +143,68 @@
 
 // Saved Addresses Section
 .saved-addresses-section {
-  h3 {
-    font-size: 20px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 20px;
-  }
-
-  .no-addresses {
-    text-align: center;
-    padding: 40px 20px;
-    background: #f8f9fa;
-    border-radius: 8px;
-    color: #666;
-
-    p {
-      margin: 0;
-      font-size: 16px;
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
     }
-  }
+
+    .no-addresses {
+      text-align: center;
+      padding: 40px 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      color: #666;
+
+      p {
+        margin: 0;
+        font-size: 16px;
+      }
+    }
+
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+    margin-left: auto;
+    top: 8px;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.sliderCheck {
+    position: absolute;
+    inset: 0;
+    background-color: #cbd1d7;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.sliderCheck::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 4px;
+    top: 4px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+/* ON State */
+.toggle-switch input:checked + .sliderCheck {
+    background-color: #2196f3;
+}
+
+.toggle-switch input:checked + .sliderCheck::before {
+    transform: translateX(22px);
 }
