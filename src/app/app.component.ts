@@ -33,6 +33,8 @@ export class AppComponent implements OnInit {
     this.setConfig();
     this.getCategory();
     this.chkloggingStatus();
+    this.getLoyaltyConfig();
+    this.getLoyaltyRate();
   }
 
   chkloggingStatus() {
@@ -110,7 +112,14 @@ export class AppComponent implements OnInit {
   getLoyaltyConfig(){
     this.authService.getLoyaltyInterface('loyalty/get_loyalty_config').subscribe((res: any) => {
       if(res && res['response_code'] == 1){
-        this.authService.LoyaltyConfigData = res['data']
+        this.authService.LoyaltyConfig = res['data'];
+         // Returns the config_value string for a key, or undefined if the key is missing
+        const getConfigValue = (key: string): string | undefined =>
+          this.authService.LoyaltyConfig.find((c: any) => c.config_key === key)?.config_value;
+
+        // config_value is a string ("1"), so convert before using it
+        this.authService.RedemptionEnabled = getConfigValue('REDEMPTION_ENABLED') === '1';
+        this.authService.RedemptionCapPercent = Number(getConfigValue('REDEMPTION_CAP_PERCENT') ?? 0);
       }
     })
   }
@@ -118,7 +127,15 @@ export class AppComponent implements OnInit {
   getLoyaltyRate(){
     this.authService.getLoyaltyInterface('loyalty/get_loyalty_rate').subscribe((res: any) => {
       if(res && res['response_code'] == 1){
-        this.authService.LoyaltyConfigData = res['data']
+        // this.authService.LoyaltyConfigData = res['data'];
+        const rateMap: Record<string, { rate_percent: number; redeemable: number }> =
+          Object.fromEntries(
+            res['data'].map((c: any) => [
+              c.category_label,
+              { rate_percent: Number(c.rate_percent), redeemable: Number(c.redeemable) }
+            ])
+          );
+        this.authService.LoyaltyConfigData = rateMap;
       }
     })
   }

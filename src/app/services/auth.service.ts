@@ -66,6 +66,9 @@ export class AuthService {
   public DrugLicenseNo: any = '';
   public ConfigData: any = '';
   public LoyaltyConfigData: any = '';
+  public RedemptionEnabled: any = '';
+  public RedemptionCapPercent: any = 0;
+  public LoyaltyConfig: any = '';
   public currentModule: any = '';
   public CurrentLanguage: any = '';
   public OrganNames: any = [];
