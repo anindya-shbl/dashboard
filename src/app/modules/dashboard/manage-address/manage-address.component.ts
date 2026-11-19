@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ProfileService } from '../../../services/profile.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { GeolocationService } from '../../../services/geolocation.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-manage-address',
@@ -12,6 +13,7 @@ import { GeolocationService } from '../../../services/geolocation.service';
 export class ManageAddressComponent implements OnInit {
 
   AddressForm!: FormGroup;
+  ConsentForm!: FormGroup;
   submitted: boolean = false;
   serviceAreaMsg: boolean = false;
   addressList: any = [];
@@ -35,19 +37,24 @@ export class ManageAddressComponent implements OnInit {
   isEnablingGeolocation: boolean = false;
   geolocationMessage: string = '';
   geolocationMessageType: 'success' | 'error' | 'info' = 'info';
+  isConsentGiven: boolean = false;
+  isSavingConsent: boolean = false;
+  consentErrorMessage: string = '';
 
 
   @ViewChild('closebutton') closebutton: any;
   @ViewChild('addressModal') addressModal: any;
   @ViewChild('addrsRspModal') addrsRspModal: any;
   @ViewChild('AddressModal') AddressModal: any;
+  @ViewChild('ConsentModal') ConsentModal: any;
 
   constructor(
     private formBuilder: FormBuilder, 
     private profileService: ProfileService, 
     private spinner: NgxSpinnerService,
     private geolocationService: GeolocationService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
@@ -84,10 +91,52 @@ export class ManageAddressComponent implements OnInit {
 
   get f() { return this.AddressForm.controls; }
 
+  onConsentClick(event: Event): void {
+    const checkbox = event.currentTarget as HTMLInputElement;
+    const consentGiven = checkbox.checked;
+    const userId = String(this.authService.UserId || '');
+    if (!userId || this.isSavingConsent) {
+      checkbox.checked = this.isConsentGiven;
+      this.consentErrorMessage = 'Unable to save consent. Please sign in and try again.';
+      return;
+    }
+
+    this.isSavingConsent = true;
+    this.consentErrorMessage = '';
+    this.authService.setConsentGiven(consentGiven).subscribe({
+      next: () => {
+        localStorage.setItem(`locationConsent_${userId}`, String(consentGiven));
+        this.isConsentGiven = consentGiven;
+        this.isSavingConsent = false;
+        if (consentGiven) {
+          this.ConsentModal.nativeElement.click();
+          this.proceedToAddressEntry();
+        }
+      },
+      error: () => {
+        checkbox.checked = this.isConsentGiven;
+        this.isSavingConsent = false;
+        this.consentErrorMessage = 'Could not save your consent. Please try again.';
+      }
+    });
+  }
+
   /**
    * Request location permission only when the user clicks Add New Address.
    */
   openAddressEntry(): void {
+    const userId = String(this.authService.UserId || '');
+    if (!userId || localStorage.getItem(`locationConsent_${userId}`) !== 'true') {
+      this.isConsentGiven = false;
+      this.consentErrorMessage = '';
+      this.openConsentForm();
+      return;
+    }
+
+    this.isConsentGiven = true;
+    this.proceedToAddressEntry();
+  }
+  proceedToAddressEntry(): void {
     this.existingAddress = null; // IMPORTANT: clear for new address flow
     this.editLatitude = 0;
     this.editLongitude = 0;
@@ -106,6 +155,14 @@ export class ManageAddressComponent implements OnInit {
         this.openAddressForm();
       }
     });
+  }
+
+  openConsentForm(): void {
+    console.log('Opening consent form...');
+    // Open modal
+    setTimeout(() => {
+      this.ConsentModal.nativeElement.click();
+    }, 100);
   }
 
   /**
@@ -363,7 +420,7 @@ export class ManageAddressComponent implements OnInit {
     this.isMapSelected = true;
     // this.AddressForm.get('Addressline')?.disable();
     // this.AddressForm.get('Pincode')?.disable();
-    this.AddressModal.nativeElement.click();
+    this.ConsentModal.nativeElement.click();
   }
 
   // addNewAddress(){
