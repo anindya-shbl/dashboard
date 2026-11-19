@@ -313,6 +313,34 @@ export class HeaderSearchComponent implements OnInit {
                   elm[this.RefProductDetails].addedQty = itm.ProductCount;
                 }
               });
+              // loyalty points calculation for reference product start
+              if(this.authService.RedemptionEnabled) {
+                let rate_percentage:number = 0;
+                if(elm[this.RefProductDetails].IsOwnProduct){
+                  // jito
+                  console.log("JITO",this.authService.LoyaltyConfigData.JITO);
+                  rate_percentage = this.authService.LoyaltyConfigData.JITO.rate_percent;
+                }
+                else if(parseInt(elm[this.RefProductDetails].IsGenericNew)){
+                  // generic
+                  console.log("GENERIC",this.authService.LoyaltyConfigData.GENERIC);
+                  rate_percentage = this.authService.LoyaltyConfigData.GENERIC.rate_percent;
+                }
+                else if(elm[this.RefProductDetails].PrescriptionOTC=="P"){
+                  //branded
+                  console.log("BRANDED",this.authService.LoyaltyConfigData.BRANDED);
+                  rate_percentage = this.authService.LoyaltyConfigData.BRANDED.rate_percent;
+                }
+                else {
+                  // otc
+                  console.log("OTC",this.authService.LoyaltyConfigData.OTC);
+                  rate_percentage = this.authService.LoyaltyConfigData.OTC.rate_percent;
+                }
+
+                // elm[this.RefProductDetails].LoyaltyPointsIndexR = Math.round((parseInt(elm[this.RefProductDetails].MRP) * rate_percentage)/100);
+                elm[this.RefProductDetails].LoyaltyPointsIndexR = ((parseInt(elm[this.RefProductDetails].MRP) * rate_percentage)/100).toFixed(2);
+              }
+              // end
             } else {
               if (elm[this.SubtituteIndex].length > 0 && this.authService.ConfigData.IsDisplayGenericProduct == 1) {
                 let subs = this.setSubProduct(elm);
@@ -867,6 +895,35 @@ export class HeaderSearchComponent implements OnInit {
 
         }
       }
+
+      // loyalty points calculation for substitute products start
+        if(this.authService.RedemptionEnabled) {
+            let rate_percentage:number = 0;
+            if(elm['IsOwnProduct']){
+              // jito
+              console.log("JITO",this.authService.LoyaltyConfigData.JITO);
+              rate_percentage = this.authService.LoyaltyConfigData.JITO.rate_percent;
+            }
+            else if(parseInt(elm['IsGenericNew'])){
+              // generic
+              console.log("GENERIC",this.authService.LoyaltyConfigData.GENERIC);
+              rate_percentage = this.authService.LoyaltyConfigData.GENERIC.rate_percent;
+            }
+            else if(elm['PrescriptionOTC']=="P"){
+              //branded
+              console.log("BRANDED",this.authService.LoyaltyConfigData.BRANDED);
+              rate_percentage = this.authService.LoyaltyConfigData.BRANDED.rate_percent;
+            }
+            else {
+              // otc
+              console.log("OTC",this.authService.LoyaltyConfigData.OTC);
+              rate_percentage = this.authService.LoyaltyConfigData.OTC.rate_percent;
+            }
+
+            // elm['LoyaltyPointsIndexS'] = Math.round((parseInt(elm['MRP']) * rate_percentage)/100);
+            elm['LoyaltyPointsIndexS'] = ((parseInt(elm['MRP']) * rate_percentage)/100).toFixed(2);
+          }
+      // end
     });
     if (this.authService.ConfigData.SortOnSaving == 'Y') {
       // mdLst.sort((a: any, b: any) => b.savingsPercent - a.savingsPercent)

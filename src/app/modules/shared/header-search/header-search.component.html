@@ -70,8 +70,10 @@
                             <div class="hvr"
                                 (click)="CommonService.getProductDetailsPageURL(product[ProductId], product[productIndex], product[PrescriptionOTC])">
                                 <div class="d-flex">
-                                    <div class="imglistblock" style="display: block;height: auto;width: 80px;position: relative;">
-                                        <div *ngIf="product[PrescriptionOTC] == 'P'" class="RxTag"><i class="icon-Rx"></i></div>
+                                    <div class="imglistblock"
+                                        style="display: block;height: auto;width: 80px;position: relative;">
+                                        <div *ngIf="product[PrescriptionOTC] == 'P'" class="RxTag"><i
+                                                class="icon-Rx"></i></div>
                                         <ng-container
                                             *ngIf="product[ProductImage] != '' && product[ProductImage] != null">
                                             <img src="https://asset.sastasundar.com/incom/images/product/thumb/{{product[ProductImage]}}"
@@ -87,8 +89,11 @@
                                                 src="https://asset.sastasundar.com/incom/images/product/thumb/Household.svg"
                                                 alt="" width="100%">
                                         </ng-container>
-                                        <ng-container *ngIf="product[InteractiveModule] != null && product[InteractiveModule] != '' && product[InteractiveModule] == 'PetCare'">
-                                            <small class="petTag centertag"> <img src="https://asset.sastasundar.com/incom/images/product/icons/pets-icon.png" alt="For Pets" width="auto"> For Pets</small>
+                                        <ng-container
+                                            *ngIf="product[InteractiveModule] != null && product[InteractiveModule] != '' && product[InteractiveModule] == 'PetCare'">
+                                            <small class="petTag centertag"> <img
+                                                    src="https://asset.sastasundar.com/incom/images/product/icons/pets-icon.png"
+                                                    alt="For Pets" width="auto"> For Pets</small>
                                         </ng-container>
                                     </div>
                                     <div>
@@ -110,8 +115,12 @@
                                                     | currency: 'INR'}}</span>
                                                 <span *ngIf="product[DiscountPercent] > 0"
                                                     class="d-price-qs ms-1">{{product[DiscountPercent]}}% Off</span>
-                                                <span *ngIf="(product[LoyaltyPointsIndex] !== undefined && product[LoyaltyPointsIndex]>0)" class="Earn">
-                                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp;Earn &#8377;{{product[LoyaltyPointsIndex]}}
+                                                <span
+                                                    *ngIf="(product[LoyaltyPointsIndex] !== undefined && product[LoyaltyPointsIndex]>0)"
+                                                    class="Earn">
+                                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg"
+                                                        style="width:16px" />&nbsp;Earn
+                                                    &#8377;{{product[LoyaltyPointsIndex]}}
                                                 </span>
                                             </div>
                                             <div *ngIf="product[IsOutOfStock] == 'Y'" class="newCssPrice_add">
@@ -185,7 +194,8 @@
                                                 </ng-container>
                                                 <ng-container
                                                     *ngIf="product[InteractiveModule] != null && product[InteractiveModule] != '' && product[InteractiveModule] == 'PetCare'">
-                                                    <small class="petTag centertag"> <img src="https://asset.sastasundar.com/incom/images/product/icons/pets-icon.png"
+                                                    <small class="petTag centertag"> <img
+                                                            src="https://asset.sastasundar.com/incom/images/product/icons/pets-icon.png"
                                                             alt="For Pets" width="auto"> For Pets</small>
                                                 </ng-container>
                                             </div>
@@ -212,6 +222,14 @@
                                                         <span *ngIf="product[RefProductDetails].DiscountPercent > 0"
                                                             class="d-price-qs ms-1">{{product[RefProductDetails].DiscountPercent}}%
                                                             Off</span>
+
+                                                        <span
+                                                            *ngIf="(product[RefProductDetails]['LoyaltyPointsIndexR'] !== undefined && product[RefProductDetails]['LoyaltyPointsIndexR'] > 0)"
+                                                            class="Earn">
+                                                            <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg"
+                                                                style="width:16px" />&nbsp;Earn
+                                                            &#8377;{{product[RefProductDetails]['LoyaltyPointsIndexR']}}
+                                                        </span>
                                                     </div>
                                                     <div *ngIf="product[RefProductDetails].IsOutOfStock == 'Y'"
                                                         class="newCssPrice_add">
@@ -287,7 +305,8 @@
                                                     {{altr.savingsPercent}}%</div>
 
                                                 <div class="list-items bt0">
-                                                    <div class="d-flex hvr" (click)="CommonService.getProductDetailsPageURL(altr.PreferredProductId, altr.DisplayName, altr.PrescriptionOTC)">
+                                                    <div class="d-flex hvr"
+                                                        (click)="CommonService.getProductDetailsPageURL(altr.PreferredProductId, altr.DisplayName, altr.PrescriptionOTC)">
                                                         <div class="imglistblock">
                                                             <ng-container
                                                                 *ngIf="altr.ProductImage != '' && altr.ProductImage != null">
@@ -314,7 +333,12 @@
                                                                     class="s-price">{{altr.MRP | currency: 'INR'}}</del>
                                                                 <span *ngIf="altr.CustDiscPercent > 0"
                                                                     class="d-price-qs p-0">{{altr.CustDiscPercent}}%
-                                                                    Off</span>
+                                                                    Off
+                                                                </span>
+                                                                
+                                                                <div *ngIf="(altr.LoyaltyPointsIndexS !== undefined && altr.LoyaltyPointsIndexS>0)" class="Earn">
+                                                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp;Earn &#8377;{{altr.LoyaltyPointsIndexS}}
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
