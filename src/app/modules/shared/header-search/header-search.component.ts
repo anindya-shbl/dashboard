@@ -41,7 +41,7 @@ export class HeaderSearchComponent implements OnInit {
   showRefPrd: any = 0;
   showVar: any = '';
   InteractiveModule: any = '';
-
+  LoyaltyPointsIndex: any = 0;
   searchResult: boolean = false;
   searchLoading: boolean = false;
   addedInCart: any = [];
@@ -260,12 +260,43 @@ export class HeaderSearchComponent implements OnInit {
         this.showRefPrd = this.getKeyIndex('showRefPrd');
         this.InteractiveModule = this.getKeyIndex('InteractiveModule');
 
+         if(this.authService.ConfigData.LoyaltyPointsEnable == 'Y'){  
+          data['keys'].push('LoyaltyPointsIndex'); 
+          this.LoyaltyPointsIndex = this.getKeyIndex('LoyaltyPointsIndex');
+        }
+
         data['products'].forEach((elm: any) => {
           let pID = this.getKeyIndex('ProductId');
           elm.push(0);
           elm[this.addedQty] = 0;
           elm[this.showRefPrd] = 0;
           // console.log('pID', elm[pID])
+          // loyalty points addition start
+          if(this.authService.RedemptionEnabled) {
+            let rate_percentage:number = 0;
+            if(elm[this.getKeyIndex('IsOwnProduct')]){
+              // jito
+              console.log("JITO",this.authService.LoyaltyConfigData.JITO);
+              rate_percentage = this.authService.LoyaltyConfigData.JITO.rate_percent;
+            }
+            else if(parseInt(elm[this.getKeyIndex('IsGenericNew')])){
+              // generic
+              console.log("GENERIC",this.authService.LoyaltyConfigData.GENERIC);
+              rate_percentage = this.authService.LoyaltyConfigData.GENERIC.rate_percent;
+            }
+            else if(elm[this.getKeyIndex('PrescriptionOTC')]=="P"){
+              //branded
+              console.log("BRANDED",this.authService.LoyaltyConfigData.BRANDED);
+              rate_percentage = this.authService.LoyaltyConfigData.BRANDED.rate_percent;
+            }
+            else {
+              // otc
+              console.log("OTC",this.authService.LoyaltyConfigData.OTC);
+              rate_percentage = this.authService.LoyaltyConfigData.OTC.rate_percent;
+            }
+            elm[this.LoyaltyPointsIndex] = ((parseInt(elm[this.OfferPriceIndex]) * rate_percentage)/100).toFixed(2);
+          }
+          // end
           this.addedInCart.forEach((item: any) => {
             if (parseInt(elm[pID]) == item.ProductId) {
               elm[this.isExisting] = 1;

@@ -110,6 +110,9 @@
                                                     | currency: 'INR'}}</span>
                                                 <span *ngIf="product[DiscountPercent] > 0"
                                                     class="d-price-qs ms-1">{{product[DiscountPercent]}}% Off</span>
+                                                <span *ngIf="(product[LoyaltyPointsIndex] !== undefined && product[LoyaltyPointsIndex]>0)" class="Earn">
+                                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp;Earn &#8377;{{product[LoyaltyPointsIndex]}}
+                                                </span>
                                             </div>
                                             <div *ngIf="product[IsOutOfStock] == 'Y'" class="newCssPrice_add">
                                                 <span class="o-price fw-5">Out of stock</span>
