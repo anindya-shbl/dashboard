@@ -18,6 +18,7 @@ export class ManageConsents {
   constructor(private authService: AuthService, private spinner: NgxSpinnerService, ) { }
 
   public consentsHistory: any[] = [];
+  public latestConsent: any | null = null;
   public isConsentGiven: boolean = false;
   public isSavingConsent: boolean = false;
   public consentErrorMessage: string = '';
@@ -47,6 +48,7 @@ export class ManageConsents {
           ...consent,
           CreateDate: this.parseMongoDate(consent.CreateDate)
         }));
+        this.latestConsent = this.consentsHistory[0] ?? null;
       },
       error: (error: any) => {
         console.error('Failed to fetch consents history:', error);

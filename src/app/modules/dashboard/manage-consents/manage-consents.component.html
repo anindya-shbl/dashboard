@@ -7,27 +7,76 @@
         </div>
     </div>
 
-    <div>
+    <div class="px-3 pb-3">
         <div class="checkBlock">
             <div class="Cflex">
                 <div>
                     <div class="checkdelivery">Delivery check and map pin </div>
                     <div>Share your address and location with map partners to confirm we can deliver to you and pinpoint
                         your address. </div>
-                    <div class="mt-10"> Delivery is checked by PIN code only.</div>
+                    <div class="pb-2 m-t10"> Delivery is checked by PIN code only.</div>
                     <span class="onoff">{{ isConsentGiven ? 'On' : 'Off' }}</span>
-                    <a href="" class="mt-5">What gets shared</a>
+                    <small *ngIf="latestConsent" class="text-muted">
+                        &nbsp; since {{ latestConsent.CreateDate | date:'d MMM yyyy, h:mm:ss a' }} · Notice 2026-12-v2
+                    </small>
+                    <div>
+                    <a data-bs-toggle="collapse" href="#collapseGet" role="button" aria-expanded="false" aria-controls="collapseGet" class="m-t8"> What gets shared</a>
+                    </div>
                 </div>
 
                 <label class="Toggleswitch">
-                    <input type="checkbox" id="toggleBtn" [checked]="isConsentGiven" [disabled]="isSavingConsent" (change)="onConsentClick($event)">
+                    <input type="checkbox" id="toggleBtn" [checked]="isConsentGiven" [disabled]="isSavingConsent"
+                        (change)="onConsentClick($event)">
                     <span class="Toggleslider"></span>
                 </label>
             </div>
+            <div class="collapse" id="collapseGet">
+            <div class="border-top card-body bg-light p-3">
+                <div class="d-flex align-items-center pb-2">
+                    <div class="deta">Data shared</div>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="btn btn-sm dataBtn">Address</span>
+                        <span class="btn btn-sm dataBtn">City</span>
+                        <span class="btn btn-sm dataBtn">State</span>
+                        <span class="btn btn-sm dataBtn">PIN code</span>
+                        <span class="btn btn-sm dataBtn">Precise location</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center pb-2">
+                    <div class="deta">Shared with</div>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="btn btn-sm dataBtn">Geocoder</span>
+                        <span class="btn btn-sm dataBtn">Google Maps (googleapis)</span>
+                        <span class="btn btn-sm dataBtn">MapmyIndia</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center pb-2">
+                    <div class="deta">Used for</div>
+                    <div class="d-flex align-items-center gap-1">
+                        Checking if your area is serviceable and finding your address coordinates. Nothing
+                        else.
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center pb-3">
+                    <div class="deta">Withdraw</div>
+                    <div class="d-flex align-items-center gap-1">
+                        Any time, from Manage Account > Settings > Privacy. One tap.
+                    </div>
+                </div>
+                <small>See our <a href="">Privacy Notice</a> for how we handle your data under the DPDP Act,
+                    2026.</small>
+
+            </div>
+        </div>
         </div>
 
+        
 
-        <div class="checkBlock mt-10">
+
+        <div class="checkBlock m-t10">
             <div class="blockPad">
                 <div class="checkdelivery">Consent history</div>
 
@@ -36,12 +85,12 @@
                 </div>
                 <div class="CBflex" *ngFor="let consent of consentsHistory">
                     <div>
-                        Consent {{ consent.consentGiven == 'true' ? 'given' : 'withdrawn' }}. Notice  2026-12-v2
+                        Consent {{ consent.consentGiven == 'true' ? 'given' : 'withdrawn' }}. Notice 2026-12-v2
                     </div>
-                    <small class="textOff">{{ consent.CreateDate | date:'d MMM yyyy, h:mm a' }}</small>
+                    <small class="textOff">{{ consent.CreateDate | date:'d MMM yyyy, h:mm:ss a' }}</small>
                 </div>
 
-                
+
 
             </div>
 
