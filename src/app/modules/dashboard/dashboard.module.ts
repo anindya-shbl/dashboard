@@ -42,6 +42,7 @@ import { HealthCardDetailsComponent } from './health-card-details/health-card-de
 import { HealthCardsListComponent } from './health-cards-list/health-cards-list.component';
 import { MapLocationPickerComponent } from '../../components/map-location-picker/map-location-picker.component';
 import { MyLoyaltyCoinsHistory } from './my-loyalty-coins-history/my-loyalty-coins-history.component';
+import { ManageConsents } from './manage-consents/manage-consents.component';
 
 
 @NgModule({
@@ -83,7 +84,8 @@ import { MyLoyaltyCoinsHistory } from './my-loyalty-coins-history/my-loyalty-coi
     HealthCardDetailsComponent,
     HealthCardsListComponent,
     MapLocationPickerComponent,
-    MyLoyaltyCoinsHistory
+    MyLoyaltyCoinsHistory,
+    ManageConsents
   ],
   imports: [
     CommonModule,

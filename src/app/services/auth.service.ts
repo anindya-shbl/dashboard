@@ -182,4 +182,7 @@ export class AuthService {
     return this.http.get(`${this.webcartUrl}user/setConsent?consentGiven=${consentGiven}`);
   }
 
+  getConsentsHistory(): Observable<any> {
+    return this.http.get(`${this.webcartUrl}user/consentsHistory`);
+  }
 }

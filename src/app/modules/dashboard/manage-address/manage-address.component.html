@@ -319,23 +319,43 @@
     aria-labelledby="ConsentModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header">
-                Check delivery and pin my address on the map
-            </div>
             <div class="modal-body">
+
+                <div class="checkBlock">
+                    <div class="Cflex">
+                        <div>
+                            <div class="checkdelivery">Check delivery and pin my address on the map <span class="onoff">Off</span>
+                            </div>
+                            <div>Allow SastaSundar to share this address and location with map partners to confirm we can deliver
+                                here.</div>
+                            <a href="" class="mt-5">What gets shared</a>
+                
+                        </div>
+                
+                        <label class="Toggleswitch">
+                            <input type="checkbox" id="toggleBtn" [checked]="isConsentGiven" [disabled]="isSavingConsent" (change)="onConsentClick($event)">
+                            <span class="Toggleslider"></span>
+                        </label>
+                
+                    </div>
+                    <div class="Consent">Consent is off. We will check delivery by PIN code only, and your address will not get a map pin.</div>
+                    <div *ngIf="consentErrorMessage" class="text-danger mt-2" role="alert">
+                        {{ consentErrorMessage }}
+                    </div>
+                </div>
                 <!-- <form class="address-form" [formGroup]="ConsentForm" (ngSubmit)="onConsentSubmit()"> -->
-                    Allow SastaSundar to share this address and location with map partners to confirm we can deliver here.
-                    <div class="toggle-switch">
+                    <!-- Allow SastaSundar to share this address and location with map partners to confirm we can deliver here. -->
+                    <!-- <div class="toggle-switch">
                        <input type="checkbox" 
                        id="toggle" 
                        [checked]="isConsentGiven" 
                        [disabled]="isSavingConsent"
                        (change)="onConsentClick($event)">
                       <label for="toggle" class="sliderCheck"></label>
-                    </div>
-                    <div *ngIf="consentErrorMessage" class="text-danger mt-2" role="alert">
+                    </div> -->
+                    <!-- <div *ngIf="consentErrorMessage" class="text-danger mt-2" role="alert">
                         {{ consentErrorMessage }}
-                    </div>
+                    </div> -->
 
                 <!-- </form> -->
             </div>
