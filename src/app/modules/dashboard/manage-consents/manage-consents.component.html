@@ -1,0 +1,50 @@
+<div class="commonngwhite">
+    <div class="p-3 pb-0 mb-0"><app-route-path></app-route-path></div>
+
+    <div class="commonHeadertitleSec border-bottom p-3 pt-0">
+        <div class="custNameSec">
+            <strong>Manage Consents</strong>
+        </div>
+    </div>
+
+    <div>
+        <div class="checkBlock">
+            <div class="Cflex">
+                <div>
+                    <div class="checkdelivery">Delivery check and map pin </div>
+                    <div>Share your address and location with map partners to confirm we can deliver to you and pinpoint
+                        your address. </div>
+                    <div class="mt-10"> Delivery is checked by PIN code only.</div>
+                    <span class="onoff">{{ isConsentGiven ? 'On' : 'Off' }}</span>
+                    <a href="" class="mt-5">What gets shared</a>
+                </div>
+
+                <label class="Toggleswitch">
+                    <input type="checkbox" id="toggleBtn" [checked]="isConsentGiven" [disabled]="isSavingConsent" (change)="onConsentClick($event)">
+                    <span class="Toggleslider"></span>
+                </label>
+            </div>
+        </div>
+
+
+        <div class="checkBlock mt-10">
+            <div class="blockPad">
+                <div class="checkdelivery">Consent history</div>
+
+                <div *ngIf="consentsHistory.length === 0" class="mt-2">
+                    No consent history available.
+                </div>
+                <div class="CBflex" *ngFor="let consent of consentsHistory">
+                    <div>
+                        Consent {{ consent.consentGiven == 'true' ? 'given' : 'withdrawn' }}. Notice  2026-12-v2
+                    </div>
+                    <small class="textOff">{{ consent.CreateDate | date:'d MMM yyyy, h:mm a' }}</small>
+                </div>
+
+                
+
+            </div>
+
+        </div>
+    </div>
+</div>

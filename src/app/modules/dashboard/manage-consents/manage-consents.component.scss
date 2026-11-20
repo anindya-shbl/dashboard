@@ -1,0 +1,150 @@
+* {
+    box-sizing: border-box;
+    font-family: Inter, sans-serif;
+    width: 100%;
+}
+
+.checkBlock {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+    color: #191b22;
+    line-height: 20px;
+}
+
+.checkdelivery {
+    font-family: 15px;
+    font-weight: 600;
+    padding-bottom: 5px;
+}
+
+.onoff {
+    background-color: #ddd;
+    border-radius: 15px;
+    padding: 1px 6px;
+    font-size: 13px;
+    font-weight: normal;
+    color: #000;
+    display: inline-block;
+}
+
+.Cflex {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    padding: 15px 20px;
+}
+
+.blockPad {
+    padding: 15px 20px;
+    width: 100%;
+    display: inline-block;
+}
+
+.CBflex {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #efefef;
+}
+
+.CBflex:last-child {
+    border-bottom: none
+}
+
+.Consent {
+    width: 100%;
+    background-color: #b2d5ff;
+    padding: 8px 20px;
+    border-radius: 0 0 8px 8px;
+}
+
+.mt-5 {
+    margin-top: 5px;
+    display: inline-block;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.textOff {
+    color: #999;
+}
+
+.Toggleswitch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 26px;
+    flex: 0 0 52px;
+}
+
+.Toggleswitch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.Toggleslider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.Toggleslider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked+.Toggleslider {
+    background-color: #16a34a;
+}
+
+input:checked+.Toggleslider:before {
+    transform: translateX(26px);
+}
+
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin: 0 0 10px 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: ">";
+    margin-left: 10px;
+    color: #9ca3af;
+}
+
+.breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb .active {
+    color: #6b7280;
+    font-weight: 500;
+}
