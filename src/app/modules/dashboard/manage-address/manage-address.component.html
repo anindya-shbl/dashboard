@@ -11,14 +11,9 @@
         <button class="btnSubmitOutline" type="button" (click)="openAddressEntry()">Add New Address</button>
     </div>
     <!-- Map Component -->
-    <app-map-location-picker 
-        [isOpen]="isMapOpen" 
-        [initialLatitude]="editLatitude" 
-        [initialLongitude]="editLongitude" 
-        [existingAddress]="existingAddress"
-        (locationSelected)="onLocationSelected($event)"
-        (closed)="onMapClosed()"
-    ></app-map-location-picker>
+    <app-map-location-picker [isOpen]="isMapOpen" [initialLatitude]="editLatitude" [initialLongitude]="editLongitude"
+        [existingAddress]="existingAddress" (locationSelected)="onLocationSelected($event)"
+        (closed)="onMapClosed()"></app-map-location-picker>
     <!-- Map Component -->
     <div class="p-3 w-100  bg-white">
 
@@ -75,11 +70,11 @@
                             <div
                                 style="display: flex; flex-direction: column; row-gap: 8px;  color: #667085;font-size: 14px; font-weight: 400; line-height: 24px;">
                                 <div style="word-break: break-all; display: flex; gap:5px;"><i
-                                        class="icon-lab_location_1"></i> 
-                                        <span>
-                                            {{ formatAddress(adr) }}
-                                        </span>
-                                    </div>
+                                        class="icon-lab_location_1"></i>
+                                    <span>
+                                        {{ formatAddress(adr) }}
+                                    </span>
+                                </div>
 
 
                                 <div style="flex-direction: column; display: flex;">
@@ -181,7 +176,7 @@
                     <div class="ac-grid mb-2">
                         <div class="mb-3">
                             <label for="Addressline" class="form-label">
-                                {{ isGeolocationAvailable ? 'Address' : 'Complete Address' }} 
+                                {{ isGeolocationAvailable ? 'Address' : 'Complete Address' }}
                                 <span class="text-danger">
                                     *</span></label>
                             <div style="position: relative;">
@@ -321,43 +316,92 @@
         <div class="modal-content">
             <div class="modal-body">
 
-                <div class="checkBlock">
+                <div class="checkBlock" *ngIf="!isConsentGiven">
                     <div class="Cflex">
                         <div>
-                            <div class="checkdelivery">Check delivery and pin my address on the map <span class="onoff">Off</span>
+                            <div class="checkdelivery">Check delivery and pin my address on the map <span
+                                    class="onoff">Off</span>
                             </div>
-                            <div>Allow SastaSundar to share this address and location with map partners to confirm we can deliver
+                            <div>Allow SastaSundar to share this address and location with map partners to confirm we
+                                can deliver
                                 here.</div>
-                            <a href="" class="mt-5">What gets shared</a>
-                
+                            <a data-bs-toggle="collapse" href="#collapseGet" role="button" aria-expanded="false"
+                                aria-controls="collapseGet" class="m-t8">
+                                What gets shared
+                            </a>
+
                         </div>
-                
+
                         <label class="Toggleswitch">
-                            <input type="checkbox" id="toggleBtn" [checked]="isConsentGiven" [disabled]="isSavingConsent" (change)="onConsentClick($event)">
+                            <input type="checkbox" id="toggleBtn" [checked]="isConsentGiven"
+                                [disabled]="isSavingConsent" (change)="onConsentClick($event)">
                             <span class="Toggleslider"></span>
                         </label>
-                
+
                     </div>
-                    <div class="Consent">Consent is off. We will check delivery by PIN code only, and your address will not get a map pin.</div>
+                    <div class="collapse" id="collapseGet">
+                        <div class="border-top p-3 card-body bg-light">
+                            <div class="d-flex align-items-center pb-2">
+                                <div class="deta">Data shared</div>
+                                <div class="d-flex align-items-center gap-1">
+                                    <span class="btn btn-sm dataBtn">Address</span>
+                                    <span class="btn btn-sm dataBtn">City</span>
+                                    <span class="btn btn-sm dataBtn">State</span>
+                                    <span class="btn btn-sm dataBtn">PIN code</span>
+                                    <span class="btn btn-sm dataBtn">Precise location</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center pb-2">
+                                <div class="deta">Shared with</div>
+                                <div class="d-flex align-items-center gap-1">
+                                    <span class="btn btn-sm dataBtn">Geocoder</span>
+                                    <span class="btn btn-sm dataBtn">Google Maps (googleapis)</span>
+                                    <span class="btn btn-sm dataBtn">MapmyIndia</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center pb-2">
+                                <div class="deta">Used for</div>
+                                <div class="d-flex align-items-center gap-1">
+                                    Checking if your area is serviceable and finding your address coordinates. Nothing
+                                    else.
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center pb-3">
+                                <div class="deta">Withdraw</div>
+                                <div class="d-flex align-items-center gap-1">
+                                    Any time, from Manage Account > Settings > Privacy. One tap.
+                                </div>
+                            </div>
+                            <small>See our <a href="">Privacy Notice</a> for how we handle your data under the DPDP Act,
+                                2026.</small>
+
+                        </div>
+                    </div>
+                    <div class="Consent">Consent is off. We will check delivery by PIN code only, and your address will
+                        not get a map pin.</div>
                     <div *ngIf="consentErrorMessage" class="text-danger mt-2" role="alert">
                         {{ consentErrorMessage }}
                     </div>
-                </div>
-                <!-- <form class="address-form" [formGroup]="ConsentForm" (ngSubmit)="onConsentSubmit()"> -->
-                    <!-- Allow SastaSundar to share this address and location with map partners to confirm we can deliver here. -->
-                    <!-- <div class="toggle-switch">
-                       <input type="checkbox" 
-                       id="toggle" 
-                       [checked]="isConsentGiven" 
-                       [disabled]="isSavingConsent"
-                       (change)="onConsentClick($event)">
-                      <label for="toggle" class="sliderCheck"></label>
-                    </div> -->
-                    <!-- <div *ngIf="consentErrorMessage" class="text-danger mt-2" role="alert">
-                        {{ consentErrorMessage }}
-                    </div> -->
 
-                <!-- </form> -->
+                </div>
+
+                <div class="delivery-notice" *ngIf="isConsentGiven">
+                    <div class="delivery-notice-content">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" style="width:16px;">
+                            <path d="M5 12.5L9.5 17L19 7" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+
+                        <span>Delivery check with map partners is on.</span>
+                    </div>
+
+                    <a routerLink="../manage_consents" data-bs-dismiss="modal" class="privacy-link">
+                        Manage in Privacy
+                    </a>
+                </div>
             </div>
         </div>
     </div>

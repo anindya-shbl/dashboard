@@ -109,9 +109,11 @@ export class ManageAddressComponent implements OnInit {
         this.isConsentGiven = consentGiven;
         this.isSavingConsent = false;
         if (consentGiven) {
-          // return;
-          this.ConsentModal.nativeElement.click();
-          this.proceedToAddressEntry();
+          
+          setTimeout(() => {
+            this.ConsentModal.nativeElement.click();
+            this.proceedToAddressEntry()
+          }, 1500);
         }
       },
       error: () => {
