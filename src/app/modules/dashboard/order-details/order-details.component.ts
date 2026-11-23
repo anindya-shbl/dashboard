@@ -4,6 +4,7 @@ import { OrderService } from '../../../services/order.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CommonService } from '../../../services/common.service';
 import { WebEngageService } from '../../../services/web-engage.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-order-details',
@@ -31,12 +32,13 @@ export class OrderDetailsComponent implements OnInit {
   orderInfo : any = '';
   cancelDesc: any = '';
   returnDesc: any = '';
+  OrderSpecificEarnPoint: number = 0;
 
   respMsg: any = '';
   @ViewChild('cnlsRspModal') cnlsRspModal: any;
   @ViewChild('cnlsOrd') cnlsOrd: any;
 
-  constructor(private router: Router, private activatedRoute : ActivatedRoute, private orderService : OrderService, private spinner: NgxSpinnerService, public CommonService: CommonService, private webengageService: WebEngageService){}
+  constructor(private router: Router, private activatedRoute : ActivatedRoute, private orderService : OrderService, private spinner: NgxSpinnerService, public CommonService: CommonService, private webengageService: WebEngageService, private authService: AuthService){}
 
   ngOnInit(): void {
     let orderId = this.activatedRoute.snapshot.params['orderID'];
@@ -53,7 +55,8 @@ export class OrderDetailsComponent implements OnInit {
   orderDetailById(param: any){
     this.spinner.show();
     this.isloading = true;
-    console.log(param);
+    console.log("param",param);
+    console.log([...param.entries()]);
     this.orderService.getOrderDetailById('webapi/order/viewOrder', param).subscribe((res: any) => {
       // this.orderDetails = res;
       // console.log(res);
@@ -84,6 +87,11 @@ export class OrderDetailsComponent implements OnInit {
           this.getcancelReasonList();
         }
         this.orderDetailsWebEngage(this.orderDetails, this.orderItems)
+        const orderId = param.get('orderId');
+        if (typeof orderId === 'string') {
+          this.getLoyaltyEarnPoints(orderId);
+        }
+
       } else {
         this.orderDetails = '';
         this.orderItems = [];
@@ -201,4 +209,14 @@ export class OrderDetailsComponent implements OnInit {
     this.webengageService.trackEvent('Track Order Status Clicked', {});
   }
 
+  getLoyaltyEarnPoints(orderId: string) {
+    let orderIds:any = [];
+    orderIds.push(orderId);
+    this.authService.getLoyaltyInterface('loyalty/get_loyalty_earn_points_of_orders?orders=' + orderIds).subscribe((res: any) => {
+      console.log('getLoyaltyEarnPoints', res);
+      if(res['response_code'] && res['data']) {
+        this.OrderSpecificEarnPoint = res['data'][0]['OrderSpecificEarnPoint'];
+      }
+    });
+  }
 }
