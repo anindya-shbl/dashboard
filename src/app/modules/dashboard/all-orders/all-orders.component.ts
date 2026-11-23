@@ -93,7 +93,7 @@ export class AllOrdersComponent implements OnInit {
     this.orderService.getAllOrders('webapi/order/myOrderList', fd).subscribe((res: any) => {
       let data = Object.values(res['data']);
       if(data.length >0){
-        console.log("data>"+(res['data']));
+        console.log("data>",data);
         data.forEach((elm: any) =>{
           elm.OrderLists.forEach((order: any) => {
             // this.respOrders.push(order);
@@ -108,6 +108,7 @@ export class AllOrdersComponent implements OnInit {
         // this.allOrders = this.respOrders;
         this.respOrders = [...this.respOrders, ...curorder];
         this.allOrders = this.respOrders;
+        this.getLoyaltyEarnPoints(this.allOrders);
         this.isloading = false;
         this.spinner.hide();
       }else{
@@ -119,6 +120,37 @@ export class AllOrdersComponent implements OnInit {
       // this.allOrders = Object.values(res['data'])
       // console.log('all orders', this.allOrders );
     });
+  }
+
+  getLoyaltyEarnPoints(orders: any[]) {
+    console.log("orders",orders);
+    let orderIds: any = [];
+    orders.forEach(elm => {
+      // console.log('elm', elm['OrderId']);
+      orderIds.push(elm['OrderId']);
+    });
+    // console.log("oid", orderIds);
+    // console.log("oid str", orderIds.join(','))
+    this.authService.getLoyaltyInterface('loyalty/get_loyalty_earn_points_of_orders?orders=' + orderIds).subscribe((res: any) => {
+      console.log('getLoyaltyEarnPoints', res);
+      if(res['response_code'] && res['data']){
+        const orderEarnList = res['data'] as any[];
+        const earnPointsByOrderId = new Map(
+          orderEarnList.map((item: any) => [
+            String(item.OrderId),
+            item.OrderSpecificEarnPoint
+          ])
+        );
+
+        orders.forEach((order: any) => {
+          order.OrderSpecificEarnPoint =
+            earnPointsByOrderId.get(String(order.OrderId)) ?? null;
+        });
+      }
+       
+    });
+
+    console.log("after earn addition orders",orders);
   }
 
   loadMore(){

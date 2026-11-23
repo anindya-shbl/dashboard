@@ -38,6 +38,11 @@
                                 <span>Order For</span>
                                 <strong><h3>- {{order.PatientName}}</h3></strong>
                             </div>
+
+                            <div *ngIf="order.OrderSpecificEarnPoint != null">
+                                <span>SS Coins on delivery</span>
+                                <strong><h3>+{{order.OrderSpecificEarnPoint}}</h3></strong>
+                            </div>
                         </div>
     
                         <div class="rightSec"><span>Order ID</span> <strong>#{{order.OrderId}}</strong></div>
