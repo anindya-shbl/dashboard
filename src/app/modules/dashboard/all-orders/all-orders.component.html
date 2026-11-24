@@ -40,8 +40,9 @@
                             </div>
 
                             <div *ngIf="order.OrderSpecificEarnPoint != null">
-                                <span>SS Coins on delivery</span>
-                                <strong><h3>+{{order.OrderSpecificEarnPoint}}</h3></strong>
+                                <span *ngIf="order.OrderStatusId == 5" class="delivered">SS Coins on earned</span>
+                                <span *ngIf="order.OrderStatusId != 5 && order.OrderStatusId != 8 && order.OrderStatusId != 9" class="shipped">SS Coins on earn on delivery</span>
+                                <span *ngIf="order.OrderStatusId != 8 && order.OrderStatusId != 9"><strong><h3>+{{order.OrderSpecificEarnPoint}}</h3></strong></span>
                             </div>
                         </div>
     
