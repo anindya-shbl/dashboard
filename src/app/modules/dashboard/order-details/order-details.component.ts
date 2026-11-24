@@ -37,6 +37,7 @@ export class OrderDetailsComponent implements OnInit {
   respMsg: any = '';
   @ViewChild('cnlsRspModal') cnlsRspModal: any;
   @ViewChild('cnlsOrd') cnlsOrd: any;
+  loylatyRelatedMsg: string='SS Coins earn on delivery';
 
   constructor(private router: Router, private activatedRoute : ActivatedRoute, private orderService : OrderService, private spinner: NgxSpinnerService, public CommonService: CommonService, private webengageService: WebEngageService, private authService: AuthService){}
 
@@ -85,6 +86,12 @@ export class OrderDetailsComponent implements OnInit {
         this.isloading = false;
         if(this.orderDetails.OrderStatusId != 8 && this.orderDetails.OrderStatusId != 5){
           this.getcancelReasonList();
+        }
+        if(this.orderDetails.OrderStatusId == 5){
+          this.loylatyRelatedMsg = 'SS Coins earned';
+        }
+        if(this.orderDetails.OrderStatusId == 8){
+          this.loylatyRelatedMsg = '';
         }
         this.orderDetailsWebEngage(this.orderDetails, this.orderItems)
         const orderId = param.get('orderId');
