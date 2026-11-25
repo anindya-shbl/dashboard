@@ -111,7 +111,8 @@
                                                     [ngClass]="r.dr_cr_indicator === 'CR' ? 'icon-earned' : 'icon-redeemed'">
                                                 {{ r.dr_cr_indicator === 'CR' ? '↑' : '↓' }}
                                             </span>
-                                            <span>{{ r.dr_cr_indicator === 'CR' ? 'Points earned on order' : 'Redeemed on order' }}</span>
+                                            <!-- <span>{{ r.dr_cr_indicator === 'CR' ? 'Points earned on order' : 'Redeemed on order' }}</span> -->
+                                             <span>{{r.remarks}}</span>
                                             </div>
                                         </td>
                                         <td>#{{ r.order_id }}</td>
