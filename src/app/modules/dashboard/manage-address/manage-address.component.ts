@@ -47,6 +47,7 @@ export class ManageAddressComponent implements OnInit {
   @ViewChild('addrsRspModal') addrsRspModal: any;
   @ViewChild('AddressModal') AddressModal: any;
   @ViewChild('ConsentModal') ConsentModal: any;
+  @ViewChild('closeConsentModal') closeConsentModal: any;
 
   constructor(
     private formBuilder: FormBuilder, 
@@ -111,7 +112,7 @@ export class ManageAddressComponent implements OnInit {
         if (consentGiven) {
           
           setTimeout(() => {
-            this.ConsentModal.nativeElement.click();
+            this.closeConsentModal.nativeElement.click();
             this.proceedToAddressEntry()
           }, 1500);
         }
@@ -423,7 +424,7 @@ export class ManageAddressComponent implements OnInit {
     this.isMapSelected = true;
     // this.AddressForm.get('Addressline')?.disable();
     // this.AddressForm.get('Pincode')?.disable();
-    this.ConsentModal.nativeElement.click();
+    this.closeConsentModal.nativeElement.click();
   }
 
   // addNewAddress(){
