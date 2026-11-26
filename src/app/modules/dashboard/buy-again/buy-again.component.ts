@@ -143,42 +143,42 @@ export class BuyAgainComponent implements OnInit {
     };
 
     // Priority: own product -> generic -> branded (P) -> OTC
-    const getPercentage = (master: any, item: any): number => {
-      if (isTrue(master.IsOwnProduct)) {
-        return toNum(loyaltyConfig.jito_percentage);
-      }
-      if (isTrue(master.IsGenericNew)) {
-        return toNum(loyaltyConfig.gereric_percentage); // key spelled as in the API
-      }
-      if (item.PrescriptionOTC === 'P') {
-        return toNum(loyaltyConfig.branded_percentage);
-      }
-      return toNum(loyaltyConfig.otc_percentage);
-    };
+    // const getPercentage = (master: any, item: any): number => {
+    //   if (isTrue(master.IsOwnProduct)) {
+    //     return toNum(loyaltyConfig.jito_percentage);
+    //   }
+    //   if (isTrue(master.IsGenericNew)) {
+    //     return toNum(loyaltyConfig.gereric_percentage); // key spelled as in the API
+    //   }
+    //   if (item.PrescriptionOTC === 'P') {
+    //     return toNum(loyaltyConfig.branded_percentage);
+    //   }
+    //   return toNum(loyaltyConfig.otc_percentage);
+    // };
 
     // Use OfferPrice; fall back to MRP if OfferPrice is null, undefined, or empty
-    const getBasePrice = (item: any): number => {
-      const hasOffer = item.OfferPrice !== null && item.OfferPrice !== undefined && item.OfferPrice !== '';
-      return toNum(hasOffer ? item.OfferPrice : item.MRP);
-    };
+    // const getBasePrice = (item: any): number => {
+    //   const hasOffer = item.OfferPrice !== null && item.OfferPrice !== undefined && item.OfferPrice !== '';
+    //   return toNum(hasOffer ? item.OfferPrice : item.MRP);
+    // };
 
     const enrichItem = (item: any) => {
       const master = masterById.get(String(item.ProductId));
       if (!master) return item;
 
-      const percentage = getPercentage(master, item);
-      const basePrice = getBasePrice(item);
+      // const percentage = getPercentage(master, item);
+      // const basePrice = getBasePrice(item);
       // const pointValue = toNum(loyaltyConfig.point_value);
 
       // points = price × percentage / 100 × point value, rounded to 2 decimals
       // const loyaltyPoints = Math.round((basePrice * percentage / 100) * pointValue * 100) / 100;
-      const loyaltyPoints = Math.round((basePrice * percentage)/100)
+      // const loyaltyPoints = Math.round((basePrice * percentage)/100)
 
       return {
         ...item,
         IsOwnProduct: master.IsOwnProduct,
         IsGenericNew: master.IsGenericNew,
-        LoyaltyPointValue: loyaltyPoints
+        // LoyaltyPointValue: loyaltyPoints
       };
     };
 

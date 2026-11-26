@@ -59,9 +59,9 @@
                                         <span class="item-action">&#43;</span>
                                     </div>
                                 </ng-container>
-                                <ng-container *ngIf="item.LoyaltyPointValue != '' && item.LoyaltyPointValue != null">
+                                <!-- <ng-container *ngIf="item.LoyaltyPointValue != '' && item.LoyaltyPointValue != null">
                                      <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp;Earn &#8377; {{item.LoyaltyPointValue}}
-                                </ng-container>
+                                </ng-container> -->
 
                                 <ng-container *ngIf="item.IsOutOfStock == 'Y'">
                                     <div class="notify-btn hvr" (click)="requestNotify(item)">
