@@ -424,7 +424,8 @@ export class ManageAddressComponent implements OnInit {
     this.isMapSelected = true;
     // this.AddressForm.get('Addressline')?.disable();
     // this.AddressForm.get('Pincode')?.disable();
-    this.closeConsentModal.nativeElement.click();
+    this.AddressModal.nativeElement.click();
+    // this.closeConsentModal.nativeElement.click();
   }
 
   // addNewAddress(){
